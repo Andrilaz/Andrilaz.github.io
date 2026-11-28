@@ -66,14 +66,14 @@
 
         <p>Значение лока должно строго <strong>соответствовать</strong> частоте обновления экрана (можно попробовать на 0.100 или 0.001 меньше) либо являться её <strong>целым делителем</strong> (например, Hz/2 или Hz/3). Установка произвольных ограничений провоцирует возникновение ошибок анимации (animation error).</p>
 
-        <p style="text-align: center;"><strong>Пример:</strong></p>
+        <p class="text-center"><strong>Пример:</strong></p>
         <img src="images/Vsync2.png" alt="Сравнение задержки V-Sync без лока" width="651" height="181" loading="lazy" decoding="async">
         <img src="images/Vsync22.png" alt="Сравнение задержки V-Sync без лока" width="918" height="210" loading="lazy" decoding="async">
-        <p style="text-align: center;"><em>V-Sync БЕЗ лока (Высокая задержка)</em></p>
+        <p class="text-center"><em>V-Sync БЕЗ лока (Высокая задержка)</em></p>
         
         <img src="images/Vsync1.png" alt="Сравнение задержки V-Sync с локом" width="652" height="189" loading="lazy" decoding="async">
         <img src="images/Vsync11.png" alt="Сравнение задержки V-Sync с локом" width="925" height="214" loading="lazy" decoding="async">
-        <p style="text-align: center;"><em>V-Sync С локом (Низкая задержка)</em></p>
+        <p class="text-center"><em>V-Sync С локом (Низкая задержка)</em></p>
 
         <p>В RTSS нажатием ПКМ по полю <em>Framerate limit</em> можно быстро выбрать точное значение герцовки:</p>
         <img src="images/RTSS.png" alt="Выбор герцовки в RTSS" width="603" height="84" loading="lazy" decoding="async">
@@ -92,7 +92,7 @@
         <img src="images/L0.png" alt="Пример работы Latent Sync" width="1034" height="639" loading="lazy" decoding="async">
         <img src="images/L50.png" alt="Пример работы Latent Sync" width="1033" height="647" loading="lazy" decoding="async">
         <img src="images/L90.png" alt="Пример работы Latent Sync" width="1004" height="457" loading="lazy" decoding="async">
-        <p style="text-align: center;"><em>Задержка 14 мс без Delay Bias -> 8 мс (50% Auto) -> 3 мс (90% Auto)</em></p>
+        <p class="text-center"><em>Задержка 14 мс без Delay Bias -> 8 мс (50% Auto) -> 3 мс (90% Auto)</em></p>
 
         <h3 id="tearing-off">2.3 Latent Sync + Allow Tearing OFF</h3>
         <p>Выключение тиринга (схоже с включением V-Sync) при включенном Latent Sync дает гарантированную картинку без разрывов с минимальной задержкой в 1 кадр, которую можно дополнительно снизить через Delay Bias. Можно сказать, это <strong>"V-Sync на стероидах"</strong>.</p>

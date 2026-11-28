@@ -1,11 +1,10 @@
-// ==========================================
-// 1. ТЕМНАЯ ТЕМА (Работает на всех страницах)
-// ==========================================
-const themeBtn = document.getElementById('theme-toggle');
-const body = document.body;
+function initTheme() {
+    const themeBtn = document.getElementById('theme-toggle');
+    const body = document.body;
 
-// Проверяем, есть ли вообще кнопка на странице (чтобы скрипт не ломался)
-if (themeBtn) {
+    // Проверяем, есть ли вообще кнопка на странице (чтобы скрипт не ломался)
+    if (!themeBtn) return;
+
     if (localStorage.getItem('theme') === 'dark') {
         body.classList.add('dark-theme');
         themeBtn.textContent = '☀️';
@@ -23,14 +22,13 @@ if (themeBtn) {
     });
 }
 
-// ==========================================
-// 2. ПРОСМОТР И ЗУМ КАРТИНОК
-// ==========================================
-const modal = document.getElementById('imgModal');
+function initImageZoom() {
+    const modal = document.getElementById('imgModal');
 
-if (modal) {
+    if (!modal) return;
+
     const modalImg = document.getElementById('zoomedImg');
-    const images = document.querySelectorAll('.content img, .container img'); 
+    const images = document.querySelectorAll('.content img, .container img');
     const closeModal = document.querySelector('.close-modal');
 
     // Создаём панель управления зумом, если её нет в DOM
@@ -102,7 +100,7 @@ if (modal) {
         img.addEventListener('click', function() {
             resetZoom();
             modal.style.display = 'flex';
-            modalImg.src = this.src; 
+            modalImg.src = this.src;
         });
     });
 
@@ -112,7 +110,7 @@ if (modal) {
     };
 
     closeModal.addEventListener('click', closeImage);
-    document.addEventListener('keydown', e => { 
+    document.addEventListener('keydown', e => {
         if (e.key === "Escape" && modal.style.display === 'flex') {
             closeImage();
         }
@@ -251,12 +249,11 @@ if (modal) {
     });
 }
 
-// ==========================================
-// 3. ПОДСВЕТКА МЕНЮ ПРИ СКРОЛЛЕ (Только в статьях)
-// ==========================================
-const tocLinks = document.querySelectorAll('.toc-list a');
+function initTableOfContents() {
+    const tocLinks = document.querySelectorAll('.toc-list a');
 
-if (tocLinks.length > 0) {
+    if (!tocLinks.length) return;
+
     // МАГИЯ ЗДЕСЬ: Мы собираем только те заголовки, на которые реально есть ссылки в меню
     const headings = Array.from(tocLinks)
         .map(link => {
@@ -291,36 +288,45 @@ if (tocLinks.length > 0) {
     }
 }
 
-// Section links remain usable when clipboard access is unavailable.
-const englishPage = document.documentElement.lang === 'en';
-const linkStatus = document.createElement('span');
-linkStatus.className = 'section-link-status';
-linkStatus.setAttribute('role', 'status');
-document.body.appendChild(linkStatus);
-let linkStatusTimer;
-document.querySelectorAll('.content h1[id], .content h2[id], .content h3[id]').forEach(heading => {
-    const title = heading.textContent.trim();
-    const link = document.createElement('a');
-    link.className = 'section-link';
-    link.href = `#${encodeURIComponent(heading.id)}`;
-    link.textContent = '#';
-    link.setAttribute('aria-label', `${englishPage ? 'Copy section link' : 'Скопировать ссылку на раздел'}: ${title}`);
-    link.title = englishPage ? 'Copy section link' : 'Скопировать ссылку на раздел';
-    link.addEventListener('click', async event => {
-        // On local files, copy the future public URL rather than a computer path.
-        const canonical = document.querySelector('link[rel="canonical"]');
-        const url = new URL(location.protocol === 'file:' && canonical ? canonical.href : location.href);
-        url.hash = heading.id;
-        if (!navigator.clipboard?.writeText) return;
-        event.preventDefault();
-        try {
-            await navigator.clipboard.writeText(url.href);
-            clearTimeout(linkStatusTimer);
-            linkStatus.textContent = englishPage ? 'Link copied' : 'Ссылка скопирована';
-            linkStatusTimer = setTimeout(() => { linkStatus.textContent = ''; }, 2500);
-        } catch {
-            location.hash = heading.id;
-        }
+function initSectionLinks() {
+    const headings = document.querySelectorAll('.content h1[id], .content h2[id], .content h3[id]');
+    if (!headings.length) return;
+
+    const englishPage = document.documentElement.lang === 'en';
+    const linkStatus = document.createElement('span');
+    linkStatus.className = 'section-link-status';
+    linkStatus.setAttribute('role', 'status');
+    document.body.appendChild(linkStatus);
+    let linkStatusTimer;
+    headings.forEach(heading => {
+        const title = heading.textContent.trim();
+        const link = document.createElement('a');
+        link.className = 'section-link';
+        link.href = `#${encodeURIComponent(heading.id)}`;
+        link.textContent = '#';
+        link.setAttribute('aria-label', `${englishPage ? 'Copy section link' : 'Скопировать ссылку на раздел'}: ${title}`);
+        link.title = englishPage ? 'Copy section link' : 'Скопировать ссылку на раздел';
+        link.addEventListener('click', async event => {
+            // On local files, copy the future public URL rather than a computer path.
+            const canonical = document.querySelector('link[rel="canonical"]');
+            const url = new URL(location.protocol === 'file:' && canonical ? canonical.href : location.href);
+            url.hash = heading.id;
+            if (!navigator.clipboard?.writeText) return;
+            event.preventDefault();
+            try {
+                await navigator.clipboard.writeText(url.href);
+                clearTimeout(linkStatusTimer);
+                linkStatus.textContent = englishPage ? 'Link copied' : 'Ссылка скопирована';
+                linkStatusTimer = setTimeout(() => { linkStatus.textContent = ''; }, 2500);
+            } catch {
+                location.hash = heading.id;
+            }
+        });
+        heading.appendChild(link);
     });
-    heading.appendChild(link);
-});
+}
+
+initTheme();
+initImageZoom();
+initTableOfContents();
+initSectionLinks();

@@ -170,20 +170,19 @@ body {
     hyphens: none; /* PRO-совет: включает автоматический перенос слов */
 }
 
-h1 {
+.content .text-center {
+    text-align: center;
+}
+
+:where(.header-top, .content) h1 {
     font-size: 2.5em;
     margin: 0;
     color: var(--text-main);
     text-align: center;
 }
 
-h2{
-    color: var(--text-main);
-    margin-top: 1.5em;
-    text-align: center;
-}
-
-h3 {
+:where(.content) h2,
+:where(.content, .sidebar) h3 {
     color: var(--text-main);
     margin-top: 1.5em;
     text-align: center;
@@ -257,15 +256,20 @@ hr.section-divider {
     border-color: var(--accent);
 }
 
+.articles-grid > .article-card-pending {
+    grid-column: 1 / -1;
+}
+
 .article-card h3 {
-    margin-top: 0;
+    margin: 0 0 8px;
+    text-align: left;
     color: var(--accent);
 }
 
 .article-card p {
     color: var(--text-muted);
     font-size: 0.95em;
-    margin-bottom: 0;
+    margin: 0;
 }
 
 .tag {

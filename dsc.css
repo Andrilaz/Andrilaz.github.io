@@ -1,0 +1,244 @@
+/* ==========================================
+   СТИЛИ КАЛЬКУЛЯТОРА
+   ========================================== */
+#bandwidth-calc {
+    margin-top: 30px;
+}
+
+#bandwidth-calc .input-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+#bandwidth-calc .input-group > div {
+    display: flex;
+    flex-direction: column;
+}
+
+#bandwidth-calc .input-group label {
+    flex: 1;
+}
+
+#bandwidth-calc label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: var(--text-main);
+}
+
+#bandwidth-calc input[type="number"],
+#bandwidth-calc select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background-color: var(--bg-container);
+    color: var(--text-main);
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+    height: 42px;
+}
+
+#bandwidth-calc input[type="number"]:focus,
+#bandwidth-calc select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+#bandwidth-calc .custom-inputs {
+    display: none;
+    background: var(--tag-bg);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px dashed var(--border);
+    margin-bottom: 20px;
+}
+
+#bandwidth-calc .custom-inputs.show {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Плитки пресетов */
+#bandwidth-calc #presets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 30px 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+    #bandwidth-calc #presets { grid-template-columns: repeat(2, 1fr); }
+}
+
+#bandwidth-calc .preset-tile {
+    background: var(--bg-main);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 15px 5px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-main);
+    font-weight: bold;
+    font-size: 1.05rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#bandwidth-calc .preset-tile:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+#bandwidth-calc .preset-tile.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+#bandwidth-calc .preset-tile .res-sub {
+    font-weight: normal;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+#bandwidth-calc .preset-tile.active .res-sub {
+    color: var(--bg-main);
+}
+
+/* Вывод результатов */
+#bandwidth-calc #output {
+    margin-top: 30px;
+}
+
+#bandwidth-calc .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+#bandwidth-calc .result-box {
+    background: var(--note-bg);
+    border: 1px solid var(--note-border);
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+#bandwidth-calc .result-box p {
+    margin: 0 0 10px 0;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+#bandwidth-calc .result-value {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--text-main);
+}
+
+#bandwidth-calc .bandwidth-muted {
+    color: var(--text-muted);
+    font-size: 1.3rem;
+}
+
+#bandwidth-calc .bandwidth-accent {
+    color: var(--accent);
+}
+
+/* Индикатор MPO */
+#bandwidth-calc .mpo-box {
+    background: var(--bg-main);
+    border: 1px solid var(--border);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+#bandwidth-calc .mpo-box p {
+    margin: 0 0 10px 0;
+    text-align: center;
+    font-weight: bold;
+    color: var(--text-main);
+}
+
+#bandwidth-calc .mpo-status-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 0.95rem;
+}
+
+#bandwidth-calc .mpo-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-muted);
+    transition: color 0.2s;
+}
+
+#bandwidth-calc .mpo-item.active {
+    color: var(--text-main);
+}
+
+/* Секция подключений */
+#bandwidth-calc .connections-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 30px;
+}
+
+@media (max-width: 800px) {
+    #bandwidth-calc .connections-grid { grid-template-columns: 1fr; gap: 20px; }
+}
+
+#bandwidth-calc .conn-col h4 {
+    margin: 0 0 15px 0;
+    color: var(--text-main);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 5px;
+    text-align: left;
+}
+
+#bandwidth-calc .connection {
+    margin: 12px 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+#bandwidth-calc .status-green { font-weight: bold; }
+#bandwidth-calc .status-red { font-weight: bold; }
+#bandwidth-calc .status-yellow { font-weight: bold; }
+
+#bandwidth-calc .footnotes {
+    margin-top: 30px;
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+}
+
+#bandwidth-calc .footnote-text {
+    font-size: 0.85em;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+#bandwidth-calc sup.ref-mark {
+    color: var(--accent);
+    font-weight: bold;
+}

@@ -66,14 +66,14 @@
 
         <p>The cap must strictly <strong>match</strong> the display refresh rate (you can try 0.100 or 0.001 below it) or be the refresh rate divided by <strong>an integer</strong> (for example, Hz/2 or Hz/3). Arbitrary caps cause animation errors.</p>
 
-        <p style="text-align: center;"><strong>Example:</strong></p>
+        <p class="text-center"><strong>Example:</strong></p>
         <img src="../images/Vsync2.png" alt="V-Sync latency comparison without an FPS cap" width="651" height="181" loading="lazy" decoding="async">
         <img src="../images/Vsync22.png" alt="V-Sync latency comparison without an FPS cap" width="918" height="210" loading="lazy" decoding="async">
-        <p style="text-align: center;"><em>V-Sync WITHOUT a cap (High latency)</em></p>
+        <p class="text-center"><em>V-Sync WITHOUT a cap (High latency)</em></p>
 
         <img src="../images/Vsync1.png" alt="V-Sync latency comparison with an FPS cap" width="652" height="189" loading="lazy" decoding="async">
         <img src="../images/Vsync11.png" alt="V-Sync latency comparison with an FPS cap" width="925" height="214" loading="lazy" decoding="async">
-        <p style="text-align: center;"><em>V-Sync WITH a cap (Low latency)</em></p>
+        <p class="text-center"><em>V-Sync WITH a cap (Low latency)</em></p>
 
         <p>In RTSS, right-click the <em>Framerate limit</em> field to quickly select the exact refresh rate:</p>
         <img src="../images/RTSS.png" alt="Selecting the refresh rate in RTSS" width="603" height="84" loading="lazy" decoding="async">
@@ -92,7 +92,7 @@
         <img src="../images/L0.png" alt="Latent Sync example" width="1034" height="639" loading="lazy" decoding="async">
         <img src="../images/L50.png" alt="Latent Sync example" width="1033" height="647" loading="lazy" decoding="async">
         <img src="../images/L90.png" alt="Latent Sync example" width="1004" height="457" loading="lazy" decoding="async">
-        <p style="text-align: center;"><em>Latency: 14 ms without Delay Bias -> 8 ms (50% Auto) -> 3 ms (90% Auto)</em></p>
+        <p class="text-center"><em>Latency: 14 ms without Delay Bias -> 8 ms (50% Auto) -> 3 ms (90% Auto)</em></p>
 
         <h3 id="tearing-off">2.3 Latent Sync + Allow Tearing OFF</h3>
         <p>Disabling tearing (similar to enabling V-Sync) with Latent Sync enabled guarantees a tear-free image with a minimum latency of one frame, which can be reduced further through Delay Bias. You could call it <strong>“V-Sync on steroids”</strong>.</p>
