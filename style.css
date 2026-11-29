@@ -68,12 +68,12 @@ body {
 /* Двухколоночный макет (для Страниц со статьями) */
 .page-layout {
     display: grid;
-    /* МАГИЯ: 1. Меню (250px) | 2. Текст (до 850px) | 3. Невидимый противовес (250px) */
-    grid-template-columns: 250px minmax(0, 850px) 250px;
+    /* Меню, контент и правый отступ для центрирования на широких экранах. */
+    grid-template-columns: 250px minmax(0, 1080px);
     gap: 30px;
-    max-width: 1500px;
+    max-width: 1680px;
     margin: 40px auto;
-    padding: 0 20px;
+    padding: 0 clamp(20px, calc(100% - 1380px), 300px) 0 20px;
     justify-content: center;
     align-items: start;
     box-sizing: border-box;
@@ -299,9 +299,10 @@ hr.section-divider {
 }
 
 img {
+    display: block;
     max-width: 100%;
     border-radius: 8px;
-    margin: 20px 0;
+    margin: 20px auto;
 }
 
 /* Зум при наведении */
@@ -434,13 +435,6 @@ img {
 /* ==========================================
    8. АДАПТИВНОСТЬ (Для мобильных устройств)
    ========================================== */
-@media (max-width: 1150px) {
-    .page-layout {
-        /* Убираем правый противовес на средних экранах */
-        grid-template-columns: 250px minmax(0, 1fr);
-    }
-}
-
 @media (max-width: 800px) {
     .page-layout {
         /* Ставим меню и текст друг под другом на телефонах */
@@ -570,6 +564,10 @@ body.dark-theme .status-red { color: #e57373; }
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
+}
+
+.article-meta--no-divider {
+    border-bottom: 0;
 }
 
 .meta-divider {
@@ -705,8 +703,7 @@ a:focus-visible, button:focus-visible {
     position: absolute;
     z-index: 10;
     inset-block-start: 100%;
-    inset-inline-start: 50%;
-    transform: translateX(-50%);
+    inset-inline-end: 0;
     width: max-content;
     max-width: min(16rem, calc(100vw - 2rem));
     box-sizing: border-box;
@@ -732,6 +729,5 @@ a:focus-visible, button:focus-visible {
         inset: auto 1rem 1rem;
         width: auto;
         max-width: none;
-        transform: none;
     }
 }
