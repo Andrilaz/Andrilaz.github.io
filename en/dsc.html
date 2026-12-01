@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bandwidth Calculator | Andrilaz</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../dsc.css">
+    <meta name="description" content="Calculate display bandwidth and check whether your resolution, refresh rate, and color settings require Display Stream Compression.">
+    <link rel="canonical" href="https://andrilaz.github.io/en/dsc">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Andrilaz">
+    <meta property="og:title" content="Bandwidth Calculator | Andrilaz">
+    <meta property="og:description" content="Calculate display bandwidth and check whether your resolution, refresh rate, and color settings require Display Stream Compression.">
+    <meta property="og:url" content="https://andrilaz.github.io/en/dsc">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Bandwidth Calculator | Andrilaz">
+    <meta name="twitter:description" content="Calculate display bandwidth and check whether your resolution, refresh rate, and color settings require Display Stream Compression.">
+    <link rel="alternate" hreflang="ru" href="https://andrilaz.github.io/dsc">
+    <link rel="alternate" hreflang="en" href="https://andrilaz.github.io/en/dsc">
+</head>
+<body>
+
+<div class="page-layout">
+
+    <aside class="sidebar">
+        <a href="index.html" class="nav-link">← Home</a>
+        <h3>Contents</h3>
+        <ul class="toc-list">
+            <li><a href="#calculator-title">Bandwidth Calculator</a></li>
+            <li><a href="#results-title">Results and Connections</a></li>
+        </ul>
+        <p class="page-updated">Updated <time datetime="2026-12-02">2 December 2026</time></p>
+    </aside>
+
+    <main class="content">
+        <div class="header-top">
+            <h1 id="calculator-title">Bandwidth Calculator</h1>
+            <div class="header-controls">
+                <a href="../dsc.html" class="lang-btn" lang="ru" hreflang="ru" aria-label="Open the calculator in Russian">RU</a>
+                <button id="theme-toggle" class="theme-btn">🌙</button>
+            </div>
+        </div>
+
+        <p>Calculate the bandwidth your video signal needs based on resolution, refresh rate, color depth, and timings. Check which HDMI®, DisplayPort™, or USB-C® connections can handle those settings, whether DSC is required, and whether your pixel clock is within the MPO limit for your NVIDIA GPU.</p>
+
+        <div id="bandwidth-calc">
+            <form id="calcForm">
+                <div class="input-group">
+                    <div>
+                        <label for="hactive">Width (px):</label>
+                        <input type="number" id="hactive" value="1920" min="1" required/>
+                    </div>
+                    <div>
+                        <label for="vactive">Height (px):</label>
+                        <input type="number" id="vactive" value="1080" min="1" required/>
+                    </div>
+                    <div>
+                        <label for="refresh">Refresh Rate (Hz):</label>
+                        <input type="number" id="refresh" value="60" min="1" step="1" required/>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <div>
+                        <label for="bits">Color Depth per Channel (bits):</label>
+                        <select id="bits">
+                            <option value="8">8-bit</option>
+                            <option value="10">10-bit</option>
+                            <option value="12">12-bit</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="timings">Timing Standard:</label>
+                        <select id="timings">
+                            <option value="old">CVT (Old)</option>
+                            <option value="rb2" selected>CVT RB2 (New)</option>
+                            <option value="custom">Custom</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="chroma">Chroma Subsampling:</label>
+                        <select id="chroma">
+                            <option value="444" selected>4:4:4</option>
+                            <option value="422">4:2:2</option>
+                            <option value="420">4:2:0</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="customInputs" class="custom-inputs">
+                    <div>
+                        <label for="hblank">Horizontal Blanking (px):</label>
+                        <input type="number" id="hblank" value="280" min="1" required/>
+                    </div>
+                    <div>
+                        <label for="vblank">Vertical Blanking (lines):</label>
+                        <input type="number" id="vblank" value="45" min="1" required/>
+                    </div>
+                </div>
+            </form>
+
+            <div id="presets">
+                <div class="preset-tile active" data-preset="fullhd60">
+                    Full HD @ 60Hz
+                    <div class="res-sub">1920x1080</div>
+                </div>
+                <div class="preset-tile" data-preset="qhd60">
+                    QHD @ 60Hz
+                    <div class="res-sub">2560x1440</div>
+                </div>
+                <div class="preset-tile" data-preset="uwqhd60">
+                    UWQHD @ 60Hz
+                    <div class="res-sub">3440x1440</div>
+                </div>
+                <div class="preset-tile" data-preset="4k60">
+                    4K @ 60Hz
+                    <div class="res-sub">3840x2160</div>
+                </div>
+                <div class="preset-tile" data-preset="uw4k60">
+                    UW4K @ 60Hz
+                    <div class="res-sub">5120x2160</div>
+                </div>
+                <div class="preset-tile" data-preset="5k60">
+                    5K @ 60Hz
+                    <div class="res-sub">5120x2880</div>
+                </div>
+                <div class="preset-tile" data-preset="8k60">
+                    8K @ 60Hz
+                    <div class="res-sub">7680x4320</div>
+                </div>
+            </div>
+
+            <div id="output" hidden>
+                <h2 id="results-title">Results</h2>
+
+                <div class="results-grid">
+                    <div class="result-box">
+                        <p>Uncompressed:</p>
+                        <div class="result-value"><span id="bandwidth"></span> Gbps</div>
+                    </div>
+                    <div class="result-box">
+                        <p>Compressed (DSC):</p>
+                        <div class="result-value"><span id="compbandwidth"></span> Gbps</div>
+                    </div>
+                    <div class="result-box">
+                        <p>Pixel Clock:</p>
+                        <div class="result-value"><span id="pixelclock"></span> MHz</div>
+                    </div>
+                </div>
+
+                <div class="mpo-box">
+                    <p>NVIDIA GPU MPO Status (Pixel Clock Limit):</p>
+                    <div id="mpo-indicator" class="mpo-status-list"></div>
+                </div>
+
+                <h3>Supported Connections:</h3>
+                <div class="connections-grid">
+                    <div class="conn-col">
+                        <h4>HDMI®</h4>
+                        <div id="hdmi-list"></div>
+                    </div>
+                    <div class="conn-col">
+                        <h4>DisplayPort™</h4>
+                        <div id="dp-list"></div>
+                    </div>
+                    <div class="conn-col">
+                        <h4>USB-C®<sup class="ref-mark">1</sup></h4>
+                        <div id="usbc-list"></div>
+                    </div>
+                </div>
+
+                <div class="footnotes">
+                    <p class="footnote-text">¹ A direct USB-C® connection, such as from a laptop to a monitor using DisplayPort Alt Mode without USB data, provides the same bandwidth as the corresponding DisplayPort™ standard in the middle column.</p>
+                    <p class="footnote-text">² After encoding overhead, usable bandwidth is about 80% of the advertised link rate for older standards and 97% for newer ones.</p>
+                    <p class="footnote-text">³ A USB-C® hub with data ports typically reserves two of the four high-speed lanes for USB data, leaving two lanes for video and effectively halving the available video bandwidth.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script src="../script.js"></script>
+
+<script src="../dsc.js"></script>
+</body>
+</html>

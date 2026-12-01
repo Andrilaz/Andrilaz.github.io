@@ -93,6 +93,14 @@ body {
 /* ==========================================
    4. БОКОВОЕ МЕНЮ И НАВИГАЦИЯ
    ========================================== */
+.page-updated {
+    margin: 16px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
 .sidebar {
     width: 100%; /* Теперь ширину диктует сетка, а не сам блок */
     box-sizing: border-box; /* ЗАЩИТА ОТ НАЕЗЖАНИЯ: отступы идут внутрь */

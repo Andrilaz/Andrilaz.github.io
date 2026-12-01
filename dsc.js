@@ -82,13 +82,14 @@
         for (const [type, ports] of Object.entries(connections)) {
             root.querySelector(`#${type}-list`).innerHTML = ports.map(({ name, real, dsc }) => {
                 let status = 'status-red';
-                let label = '✗ Нет';
+                const english = document.documentElement.lang === 'en';
+                let label = english ? '✗ No' : '✗ Нет';
                 if (bandwidth <= real) {
                     status = 'status-green';
-                    label = '✓ Ок';
+                    label = english ? '✓ Yes' : '✓ Ок';
                 } else if (dsc && compressedBandwidth <= real) {
                     status = 'status-yellow';
-                    label = '⚠ С DSC';
+                    label = english ? '⚠ With DSC' : '⚠ С DSC';
                 }
                 return `<div class="connection">
                     <strong>${name}</strong>:<br>

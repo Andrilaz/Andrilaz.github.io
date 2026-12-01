@@ -31,7 +31,9 @@
             <li><a href="#vsync-lock">V-Sync + FPS Cap</a></li>
             <li><a href="#latent-sync">SpecialK Latent Sync</a></li>
             <li><a href="#tearing-off">Latent Sync + Tearing Off</a></li>
+            <li><a href="#fast-sync">NVIDIA Fast Sync</a></li>
         </ul>
+        <p class="page-updated">Updated <time datetime="2026-12-02">2 December 2026</time></p>
     </aside>
 
     <main class="content">
@@ -82,12 +84,10 @@
         <img src="../images/SK.png" alt="Selecting refresh rate fractions in Special K" width="1022" height="224" loading="lazy" decoding="async">
 
         <h3 id="latent-sync">2.2 SpecialK Latent Sync</h3>
-        <p><strong>Latent Sync</strong> — a feature that provides conditionally tear-free output. It offers input latency equal to or even lower than VRR.</p>
+        <p><strong>Latent Sync</strong> — a feature that provides conditionally tear-free output. With suitable settings, input latency can be comparable to VRR.</p>
         <p>It is a two-phase limiter that waits before and after the game's Present call. CPU idle time is split between waiting for the vertical blanking interval (for a stable, tear-free image) and delaying the start of the next frame (to reduce input lag).</p>
 
-        <div class="note">
-            <p><strong>Delay Bias:</strong> This setting controls the balance. Although its default value is 0, you can adjust it to favor lower input latency at the risk of occasional tearing. <strong>Auto Bias</strong> — the recommended mode, in which Special K adjusts the offset automatically (50% is usually a safe value).</p>
-        </div>
+        <p><strong>Delay Bias:</strong> This setting controls the balance. Although its default value is 0, you can adjust it to favor lower input latency at the risk of occasional tearing. <strong>Auto Bias</strong> — the recommended mode, in which Special K adjusts the offset automatically (50% is usually a safe value).</p>
 
         <img src="../images/L0.png" alt="Latent Sync example" width="1034" height="639" loading="lazy" decoding="async">
         <img src="../images/L50.png" alt="Latent Sync example" width="1033" height="647" loading="lazy" decoding="async">
@@ -95,8 +95,14 @@
         <p class="text-center"><em>Latency: 14 ms without Delay Bias -> 8 ms (50% Auto) -> 3 ms (90% Auto)</em></p>
 
         <h3 id="tearing-off">2.3 Latent Sync + Allow Tearing OFF</h3>
-        <p>Disabling tearing (similar to enabling V-Sync) with Latent Sync enabled guarantees a tear-free image with a minimum latency of one frame, which can be reduced further through Delay Bias. You could call it <strong>“V-Sync on steroids”</strong>.</p>
+        <p>With Latent Sync enabled, <strong>Allow Tearing OFF</strong> prevents tearing (effectively enabling V-Sync). This guarantees tear-free output with a minimum latency of one frame. AutoBias can also help, depending on the situation.</p>
         <img src="../images/Tearing.png" alt="Tearing Mode setting" width="509" height="555" loading="lazy" decoding="async">
+
+        <h3 id="fast-sync">2.4 NVIDIA Fast Sync</h3>
+        <p>Enable <strong>Fast Sync</strong> only in the individual game profile in the NVIDIA App. Leave the global V-Sync setting unchanged.</p>
+        <p>Fast Sync uses three buffers. At the start of each refresh, the driver displays the latest fully rendered frame and discards older frames that never made it to the screen. Fast Sync aims to prevent tearing without capping rendering FPS at the monitor's refresh rate.</p>
+        <p><strong>When to use it.</strong> NVIDIA targets games running at roughly three times the monitor's refresh rate or higher. On a 60 Hz display, that's about 180 FPS. Motion can look uneven when FPS is close to the refresh rate or fluctuates.</p>
+        <p><strong>Compatibility.</strong> Fast Sync behavior varies by game. Smooth motion and tear-free output are not guaranteed, so check the result in-game. In DirectX 12 games, the driver falls back to application-controlled V-Sync when set to Fast. <a href="https://nvidia.custhelp.com/app/answers/detail/a_id/4160">NVIDIA support</a>.</p>
 
         <p class="translation-note">This English translation was produced primarily using AI.</p>
 </main>
