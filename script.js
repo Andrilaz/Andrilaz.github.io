@@ -330,3 +330,29 @@ initTheme();
 initImageZoom();
 initTableOfContents();
 initSectionLinks();
+
+function initModeGallery() {
+    const gallery = document.querySelector('.mode-gallery');
+    if (!gallery) return;
+
+    const track = gallery.querySelector('.mode-gallery-track');
+    const controls = gallery.querySelector('.mode-gallery-controls');
+    const [previous, next] = controls.querySelectorAll('button');
+    const status = controls.querySelector('[role="status"]');
+    const slides = track.children;
+    const current = () => Math.round(track.scrollLeft / track.clientWidth);
+    const move = step => {
+        const index = (current() + step + slides.length) % slides.length;
+        track.scrollLeft = index * track.clientWidth;
+    };
+
+    previous.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    track.addEventListener('scroll', () => {
+        const label = (current() + 1) + ' / ' + slides.length;
+        if (status.textContent !== label) status.textContent = label;
+    });
+    controls.hidden = false;
+}
+
+initModeGallery();
