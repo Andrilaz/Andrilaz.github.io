@@ -37,7 +37,7 @@
             <li><a href="#dx9-wrappers">Трансляторы DirectX 9</a></li>
             <li><a href="#sources">Источники и полезные ссылки</a></li>
         </ul>
-        <p class="page-updated">Обновлено <time datetime="2026-12-06">6 декабря 2026</time></p>
+        <p class="page-updated">Обновлено <time datetime="2026-12-13">13 декабря 2026</time></p>
     </aside>
 
     <main class="content">
@@ -424,6 +424,10 @@
         <img src="images/game1.png" alt="Игровой режим Windows" width="1068" height="168" loading="lazy" decoding="async">
         <p>Если Windows не распознала игру, нажмите <kbd>Win+G</kbd> и включите в настройках Xbox Game Bar пункт «Запомнить, что это игра» (Remember this is a game).</p>
         <img src="images/game2.png" alt="Настройка Remember this is a game в Xbox Game Bar" width="332" height="626" loading="lazy" decoding="async">
+        <p><strong>Вот как работает Game Mode на практике.</strong> Пока Windows не распознала PAYDAY 2 как игру, та работала в режиме BitBlt. В оверлее это видно по надписи <strong>Copy:GPU</strong>.</p>
+        <img src="images/payday2-copy.png" alt="PAYDAY 2 — Remember this is a game выключено, Copy:GPU" width="1155" height="753" loading="lazy" decoding="async">
+        <p>Когда я включил <strong>Remember this is a game</strong> в Xbox Game Bar, Windows распознала PAYDAY 2 как игру и применила <a href="#WOW">оптимизации для игр в оконном режиме</a>. Игра перешла в режим Hardware Composed Independent Flip (<strong>HwComp:IFlip</strong>).</p>
+        <img src="images/payday2-iflip.png" alt="PAYDAY 2 — Remember this is a game включено, HwComp:IFlip" width="1115" height="730" loading="lazy" decoding="async">
     </li>
 
     <li><strong>Для старых проектов, которые используют в нативе BitBlt,</strong> переключение режима окна провоцирует переход в <strong><span class="term-help" tabindex="0" aria-describedby="term-tip-composed-111">Composed Flip<span class="term-tooltip" role="tooltip" id="term-tip-composed-111">Режим, при котором кадры игры проходят через композицию рабочего стола Windows.</span></span></strong>, поскольку такие приложения не передают resizebuffers в процессе смены. Вам нужно перезайти в игру или изменить разрешение туда-обратно.</li>
