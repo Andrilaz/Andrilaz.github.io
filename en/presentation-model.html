@@ -411,7 +411,7 @@ Right-click the <span class="term-help" tabindex="0" aria-describedby="term-tip-
 <ul>
     <li><strong>Disabling FSO and Optimizations for windowed games.</strong> This is strongly discouraged! Disabling them permanently blocks older games from using the Flip model.</li>
 
-    <li><strong>Windows Game Mode is disabled or the game is not recognized.</strong> Game Mode was introduced in Windows 10 and kicks in when the system recognizes a game.
+    <li><strong>Windows Game Mode is disabled, the game is not recognized, or Game Bar has been uninstalled.</strong> Game Mode was introduced in Windows 10 and kicks in when the system recognizes a game.
         <ul>
             <li>Gives the game higher priority while it is in the foreground.</li>
             <li>Applies Auto HDR to compatible <span class="term-help" tabindex="0" aria-describedby="term-tip-dxgi-128">DXGI<span class="term-tooltip" role="tooltip" id="term-tip-dxgi-128">The DirectX subsystem for working with display adapters and presenting frames.</span></span> games.</li>
@@ -425,9 +425,12 @@ Right-click the <span class="term-help" tabindex="0" aria-describedby="term-tip-
         <p>If Windows does not recognize the game, press <kbd>Win+G</kbd> and enable “Remember this is a game” in Xbox Game Bar settings.</p>
         <img src="../images/game2.png" alt="Remember this is a game setting in Xbox Game Bar" width="332" height="626" loading="lazy" decoding="async">
         <p><strong>Game Mode in practice.</strong> Before Windows recognized PAYDAY 2 as a game, it used BitBlt. The overlay showed <strong>Copy:GPU</strong>.</p>
-        <img src="../images/payday2-copy.png" alt="PAYDAY 2 — Remember this is a game off, Copy:GPU" width="1155" height="753" loading="lazy" decoding="async">
         <p>After I enabled <strong>Remember this is a game</strong> in Xbox Game Bar, Windows recognized PAYDAY 2 and applied <a href="#WOW">optimizations for windowed games</a>. The game switched to Hardware Composed Independent Flip (<strong>HwComp:IFlip</strong>).</p>
-        <img src="../images/payday2-iflip.png" alt="PAYDAY 2 — Remember this is a game on, HwComp:IFlip" width="1115" height="730" loading="lazy" decoding="async">
+        <div class="screenshot-pair">
+            <img src="../images/payday2-copy.png" alt="PAYDAY 2 — Remember this is a game off, Copy:GPU" width="1155" height="753" loading="lazy" decoding="async">
+            <img src="../images/payday2-iflip.png" alt="PAYDAY 2 — Remember this is a game on, HwComp:IFlip" width="1115" height="730" loading="lazy" decoding="async">
+        </div>
+        <p>If you uninstalled Game Bar, reinstall it right now :)</p>
     </li>
 
     <li><strong>For older games that natively use BitBlt,</strong> switching window modes triggers a transition to <strong><span class="term-help" tabindex="0" aria-describedby="term-tip-composed-131">Composed Flip<span class="term-tooltip" role="tooltip" id="term-tip-composed-131">A mode where the Windows desktop compositor combines the game’s frames with other content.</span></span></strong> because these applications do not call ResizeBuffers during the switch. You need to restart the game or change the resolution and then change it back.</li>
