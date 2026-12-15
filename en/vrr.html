@@ -33,7 +33,7 @@
             <li><a href="#vrr-details">Important Details</a></li>
             <li><a href="#vrr-notes">Additional Information</a></li>
         </ul>
-        <p class="page-updated">Updated <time datetime="2026-11-29">29 November 2026</time></p>
+        <p class="page-updated">Updated <time datetime="2026-12-15">15 December 2026</time></p>
     </aside>
 
     <main class="content">
@@ -141,8 +141,13 @@
         <p>Low Latency Mode: Ultra does exactly the same thing, but less efficiently; it was designed for older games where Nvidia Reflex was not yet available. It is also convenient because it does not conflict with Reflex when both are enabled, eliminating the possibility of user error.</p>
 
         <p><strong>6. What Reflex + Boost Actually Does</strong><br>
-        +Boost disables GPU frequency scaling (similar to “Prefer maximum performance” in 3D settings) and optionally applies aggressive optimization using latency markers via bUseMarkersToOptimize. The additional bUseMarkersToOptimize optimization reduces latency even more effectively, but requires competent implementation by the developer.</p>
-        <p>Unfortunately, many game developers do not know about this feature or encounter problems with it, and all their Boost mode does is prevent GPU frequency scaling (which is actually rarely useful for reducing latency). If you notice reduced FPS/stability, it is most likely a case of bUseMarkersToOptimize being used with a poor engine.</p>
+        <strong>Reflex On + Boost</strong> asks the driver to keep GPU clocks high even under light load. For example, when the CPU limits frame rate, the GPU may lower its clocks to save power. Higher clocks can help the GPU render each frame faster even if FPS stays the same. The trade-off is potentially higher power consumption.</p>
+
+        <p><strong>Latency marker optimization.</strong> In DirectX, developers can also enable <code>bUseMarkersToOptimize</code>. The driver uses markers to compare the time the CPU spends on simulation and render submission, then adjusts when the game starts the next frame. This can further reduce latency when the CPU render thread is the bottleneck. According to the <a href="https://github.com/NVIDIA-RTX/REFLEX/blob/main/NVIDIA%20Reflex%20SDK%20Integration%20Guide.pdf">Reflex SDK v1.6 integration guide (pp. 15–16)</a>, this optimization requires Boost, but Boost also works without it.</p>
+
+        <p>In <a href="https://github.com/NVIDIA-RTX/Streamline/blob/main/include/sl_reflex.h#L50-L52">Streamline</a>, <code>useMarkersToOptimize</code> defaults to off. NVIDIA recommends leaving it off for most games unless the Reflex team advises otherwise.</p>
+
+        <p><strong>If FPS drops with Boost.</strong> A small FPS drop is possible even when Reflex works correctly. If FPS drops significantly only with On + Boost, one likely cause is render thread bound optimization (RTBO). <a href="https://developer.nvidia.com/rtx/streamline/get-started">NVIDIA recommends</a> that developers temporarily disable it to test this and check the placement of Render Submit and Present markers. An FPS drop alone cannot tell you whether a game uses RTBO.</p>
 
         <p><strong>7. Specifically for CS2 Players</strong><br>
         The Counter-Strike 2 community often discusses the claim that NVIDIA Reflex works incorrectly and should be disabled using the <code>-noreflex</code> parameter. This is only half true.</p>
