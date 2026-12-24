@@ -37,7 +37,7 @@
             <li><a href="#dx9-wrappers">DirectX 9 Wrappers</a></li>
             <li><a href="#sources">Sources and Useful Links</a></li>
         </ul>
-        <p class="page-updated">Updated <time datetime="2026-12-13">13 December 2026</time></p>
+        <p class="page-updated">Updated <time datetime="2026-12-24">24 December 2026</time></p>
     </aside>
 
     <main class="content">
@@ -518,7 +518,7 @@ Right-click the <span class="term-help" tabindex="0" aria-describedby="term-tip-
 
     <br>
 
-    <li>Copy <code>d3d9.dll</code> from the <code>x32/</code> folder (or <code>x64/</code>) to the game root folder next to the <code>.exe</code> file.</li>
+    <li>Copy <code>d3d9.dll</code> next to the game executable. Match the DLL to the <strong>game executable’s architecture</strong>. Use <code>x32/</code> for a 32-bit game, even on 64-bit Windows, and <code>x64/</code> for a 64-bit game.</li>
 
     <br>
 
@@ -537,15 +537,13 @@ Right-click the <span class="term-help" tabindex="0" aria-describedby="term-tip-
 </ol>
 
 <div class="note">
-    <p><strong>If the game keeps ignoring d3d9.dll:</strong></p>
-    <p>Some games load DirectX directly from <code>System32</code>, ignoring files in their own folder. To force Windows to load the local DXVK:</p>
-    <ol>
-        <li>Create an empty file in the game folder with the extension <code>.local</code> (for example, for <code>game.exe</code> create a file named <code>game.exe.local</code>).</li>
-        <li>In the registry, at:<br>
-            <code>HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\</code><br>
-            create a subkey with the exact executable name (for example, <code>game.exe</code>).</li>
-        <li>Inside it, create a <strong>DWORD (32-bit) Value</strong> named <code>DevOverrideEnable</code> with the value <code>1</code>.</li>
-    </ol>
+    <p><strong>If the game ignores the local d3d9.dll</strong></p>
+    <p>Check the DLL architecture first. To try <a href="https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-redirection">DLL redirection</a>, create an empty file next to the game executable by appending <code>.local</code> to its full name, for example <code>Terraria.exe.local</code>.</p>
+    <p><strong>Warning!</strong> <code>DevOverrideEnable</code> is a <strong>system-wide setting</strong> that can conflict with anti-cheat software. <a href="https://support.riotgames.com/en-us/riot/account/deactivating-devoverrideenable-in-windows-registry-editor/">Riot Vanguard</a> requires it to be disabled. Restart your PC after changing it.</p>
+    <p>For applications with a manifest, Windows can honor <code>.local</code> redirection when <code>DevOverrideEnable</code> is enabled. To test this, open the following registry key directly:</p>
+    <code>HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options</code>
+    <p>A subkey named after the executable, such as <code>Terraria.exe</code>, does not enable this feature for an individual game. Record the original value of <code>DevOverrideEnable</code> or note its absence. In the key above, set <code>DevOverrideEnable</code> (DWORD, 32-bit) to <code>1</code> and <strong>restart your PC</strong>.</p>
+    <p>After testing, restore the original value or delete the value if you created it. Restart your PC again.</p>
 </div>
 
 <h2 id="sources">📚 Sources and Useful Links</h2>
