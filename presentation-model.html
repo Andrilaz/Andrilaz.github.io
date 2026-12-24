@@ -37,7 +37,7 @@
             <li><a href="#dx9-wrappers">Трансляторы DirectX 9</a></li>
             <li><a href="#sources">Источники и полезные ссылки</a></li>
         </ul>
-        <p class="page-updated">Обновлено <time datetime="2026-12-13">13 декабря 2026</time></p>
+        <p class="page-updated">Обновлено <time datetime="2026-12-24">24 декабря 2026</time></p>
     </aside>
 
     <main class="content">
@@ -518,7 +518,7 @@
     
     <br>
     
-    <li>Копируем <code>d3d9.dll</code> из папки <code>x32/</code> (или <code>x64/</code>) в корень игры рядом с <code>.exe</code> файлом.</li>
+    <li>Копируем <code>d3d9.dll</code> в папку рядом с <code>.exe</code> игры. Выбираем DLL по <strong>разрядности исполняемого файла игры</strong>. Для 32-битной игры берём файл из <code>x32/</code>, даже если Windows 64-битная. Для 64-битной игры — из <code>x64/</code>.</li>
     
     <br>
     
@@ -537,15 +537,13 @@
 </ol>
 
 <div class="note">
-    <p><strong>Что делать, если игра упорно игнорирует d3d9.dll:</strong></p>
-    <p>Некоторые игры жёстко загружают DirectX напрямую из <code>System32</code>, игнорируя файлы в собственной папке. Чтобы принудительно заставить Windows подгрузить локальный DXVK:</p>
-    <ol>
-        <li>Создайте в папке игры пустой файл с расширением <code>.local</code> (например, для <code>game.exe</code> создаём файл <code>game.exe.local</code>).</li>
-        <li>В реестре по пути:<br>
-            <code>HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\</code><br>
-            создайте подраздел с точным именем экзешника (например, <code>game.exe</code>).</li>
-        <li>Внутри создайте параметр <strong>DWORD (32 бита)</strong> с именем <code>DevOverrideEnable</code> и значением <code>1</code>.</li>
-    </ol>
+    <p><strong>Что делать, если игра игнорирует локальную d3d9.dll?</strong></p>
+    <p>Сначала проверьте разрядность DLL. Затем попробуйте <a href="https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-redirection">перенаправление загрузки DLL</a>. Для этого создайте рядом с исполняемым файлом игры пустой файл, добавив <code>.local</code> к полному имени. Например, для <code>Terraria.exe</code> это <code>Terraria.exe.local</code>.</p>
+    <p><strong>Внимание!</strong> Параметр <code>DevOverrideEnable</code> действует <strong>на всю систему</strong> и может конфликтовать с античитами. Например, <a href="https://support.riotgames.com/en-us/riot/account/deactivating-devoverrideenable-in-windows-registry-editor/">Riot Vanguard</a> требует, чтобы он был отключён. После изменения параметра нужна <strong>перезагрузка ПК</strong>.</p>
+    <p>Если у игры есть манифест, включение <code>DevOverrideEnable</code> позволяет Windows учитывать файл <code>.local</code> и в этом случае. Для проверки откройте в редакторе реестра раздел:</p>
+    <code>HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options</code>
+    <p>Параметр задаётся прямо в этом разделе. Создание подраздела <code>Terraria.exe</code> не включает эту функцию для отдельной игры. Запомните исходное значение <code>DevOverrideEnable</code> или отметьте, что параметра не было. Задайте для <code>DevOverrideEnable</code> (DWORD, 32 бита) значение <code>1</code> и <strong>перезагрузите ПК</strong>.</p>
+    <p>После проверки верните исходное значение или удалите параметр, если создали его сами. Снова перезагрузите ПК.</p>
 </div>
 
 <h2 id="sources">📚 Источники и полезные ссылки</h2>
